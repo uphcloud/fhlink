@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信防红 | 域名防封 | 防封活码 | 防红短链接 - 火码</title>
+<meta name="description" content="火码 — 火码专业微信防红活码与微信链接防封平台，提供防封短链接搭建、微信防封活码、微信链接防红、微信域名防红跳转、多码分流、访问日志追踪一站式服务，多域名智能调度降低被封风险，解决微信防红活码怎么弄、链接被封怎么恢复等问题，提升微信营销链接存活率。">
+<link rel="icon" href="data:," />
+<link rel="shortcut icon" href="data:," />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                brand: { 50: '#fef2f2', 100: '#fee2e2', 300: '#fca5a5', 400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c' }            }
+        }
+    }
+}
+</script>
+<style>
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.animate-float { animation: float 3s ease-in-out infinite; }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.animate-fadeInUp { animation: fadeInUp .6s ease-out forwards; }
+#menuBtn.open span:first-child{transform:translateY(4px) rotate(45deg)}
+#menuBtn.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+#rotatingText{transition:opacity .5s ease}
+@keyframes ripple { 0%{transform:scale(0);opacity:0.6} 100%{transform:scale(1);opacity:0} }
+.animate-ripple { animation: ripple 8s ease-out infinite both; }
+</style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- 导航栏 -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-2 text-xl font-bold text-gray-900">
+            <span class="w-8 h-8 bg-brand-500 rounded-md flex items-center justify-center text-white text-sm font-bold">Hi</span>
+            火码
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm text-gray-600">
+            <a href="#home" class="hover:text-brand-600 transition-colors">产品服务</a>
+            <a href="#features" class="hover:text-brand-600 transition-colors">系统功能</a>
+            <a href="#flow" class="hover:text-brand-600 transition-colors">开通流程</a>
+            <a href="#scenarios" class="hover:text-brand-600 transition-colors">适应场景</a>
+            <a href="javascript:void(0)" onclick="openRegister()" class="px-4 py-2 bg-brand-500 text-white rounded-md hover:bg-brand-600 transition-colors font-medium">立即注册</a>
+        </nav>
+        <button id="menuBtn" class="md:hidden flex flex-col items-center justify-center w-10 h-10 rounded-md hover:bg-gray-100 transition-colors" onclick="this.classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('hidden')">
+            <span class="block w-5 h-0.5 bg-gray-600 mb-1.5 transition-all duration-300 origin-center"></span>
+            <span class="block w-5 h-0.5 bg-gray-600 transition-all duration-300 origin-center"></span>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+        <nav class="flex flex-col px-4 py-4 gap-1">
+            <a href="#business" class="px-4 py-3 rounded-md text-gray-700 hover:bg-gray-50 transition-colors" onclick="document.getElementById('mobileMenu').classList.add('hidden')">产品服务</a>
+            <a href="#features" class="px-4 py-3 rounded-md text-gray-700 hover:bg-gray-50 transition-colors" onclick="document.getElementById('mobileMenu').classList.add('hidden')">系统功能</a>
+            <a href="#flow" class="px-4 py-3 rounded-md text-gray-700 hover:bg-gray-50 transition-colors" onclick="document.getElementById('mobileMenu').classList.add('hidden')">开通流程</a>
+            <a href="#scenarios" class="px-4 py-3 rounded-md text-gray-700 hover:bg-gray-50 transition-colors" onclick="document.getElementById('mobileMenu').classList.add('hidden')">适应场景</a>
+            <a href="javascript:void(0)" onclick="openRegister();document.getElementById('mobileMenu').classList.add('hidden')" class="mt-2 px-4 py-3 bg-brand-500 text-white text-center rounded-md hover:bg-brand-600 transition-colors font-medium">立即注册</a>
+        </nav>
+    </div>
+</header>
+
+<!-- 首屏 -->
+<section id="home" class="relative pt-40 pb-32 md:pt-52 md:pb-40 px-4 overflow-hidden" style="background: linear-gradient(180deg, rgba(219,234,254,0.45) 0%, #fff 50%, rgba(245,243,255,0.30) 100%);">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1400px] h-[1400px] md:w-[1600px] md:h-[1600px]">
+            <svg viewBox="0 0 1600 1600" class="w-full h-full animate-ripple">
+                <circle cx="800" cy="800" r="760" fill="none" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <circle cx="800" cy="800" r="520" fill="none" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <circle cx="800" cy="800" r="260" fill="none" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="40" y1="800" x2="1560" y2="800" stroke="currentColor" stroke-width="0.5" class="text-blue-300"/>
+                <line x1="800" y1="40" x2="800" y2="1560" stroke="currentColor" stroke-width="0.5" class="text-blue-300"/>
+            </svg>
+        </div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-sm px-4 py-1.5 rounded-full mb-6 animate-fadeInUp">
+            <span class="w-1.5 h-1.5 bg-brand-500 rounded-full"></span>
+            专注营销链接安全与转化
+        </div>
+        <h1 class="text-2xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6 animate-fadeInUp" style="animation-delay:.1s">
+            <span id="rotatingText">让每一次点击都成为<span class="text-brand-600">生意入口</span></span>
+        </h1>
+        <p class="text-sm md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 animate-fadeInUp" style="animation-delay:.2s">
+            火码 - 为营销链接提供全链路保障
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fadeInUp" style="animation-delay:.3s">
+            <a href="javascript:void(0)" onclick="openRegister()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-brand-500 text-white rounded-md text-lg font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>注册使用
+            </a>
+        </div>
+        <div class="mt-14 grid grid-cols-3 gap-6 max-w-lg mx-auto animate-fadeInUp" style="animation-delay:.4s">
+            <div class="text-center">
+                <div class="text-sm md:text-base text-gray-700 flex items-center justify-center gap-1.5"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>稳定不掉线</div>
+            </div>
+            <div class="text-center">
+                <div class="text-sm md:text-base text-gray-700 flex items-center justify-center gap-1.5"><svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>海量高并发</div>
+            </div>
+            <div class="text-center">
+                <div class="text-sm md:text-base text-gray-700 flex items-center justify-center gap-1.5"><svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>智能防拦截</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心业务 -->
+<section id="business" class="py-20 bg-white px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="text-center p-6 rounded-2xl border border-gray-100 hover:shadow-lg hover:border-green-200 transition-all group">
+                <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-green-200 transition-colors">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">防红活码</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">多域名智能调度，链接被拦截自动切换。有效防范平台安全策略拦截，保障营销链接持续可用，让推广永不掉线。</p>
+                <div class="space-y-3 pt-4 border-t border-gray-100">
+                    <div class="bg-green-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某电商大促</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">链接被频繁拦截，启用后域名被封自动秒级切换，活动全程高可用，转化率大幅提升。</p>
+                    </div>
+                    <div class="bg-green-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某知识付费社群</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">推广链接被安全策略拦截，使用后链接持续可用，日均访问量从 200 提升至 1500+。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center p-6 rounded-2xl border border-gray-100 hover:shadow-lg hover:border-blue-200 transition-all group">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-blue-200 transition-colors">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">多码分流</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">多端多渠道智能分流，流量精准导向不同页面。根据设备地区渠道差异化展示，一个入口千人千面，提升转化率。</p>
+                <div class="space-y-3 pt-4 border-t border-gray-100">
+                    <div class="bg-blue-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某品牌多渠道投放</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">同一产品多渠道投放，通过分流实现精准导向，各渠道转化率显著提升，ROI 大幅增长。</p>
+                    </div>
+                    <div class="bg-blue-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某游戏推广项目</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">iOS/Android 分别跳转不同下载页，不同地区展示不同活动，日均处理 50 万+ 访问。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center p-6 rounded-2xl border border-gray-100 hover:shadow-lg hover:border-purple-200 transition-all group">
+                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-purple-200 transition-colors">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">链接防封</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-5">全场景环境适配与安全自动感知，智能模拟自然特征。从源头降低风控检测，保障链接安全运营，守护每分投入。</p>
+                <div class="space-y-3 pt-4 border-t border-gray-100">
+                    <div class="bg-purple-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某 CPS 推广团队</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">推广链接频繁被封，启用全场景环境适配后智能模拟自然流量，被封率大幅降低，月佣金收入翻倍。</p>
+                    </div>
+                    <div class="bg-purple-50/50 rounded-lg p-3 text-left">
+                        <p class="text-xs font-semibold text-gray-800 mb-1">某私域引流项目</p>
+                        <p class="text-xs text-gray-500 leading-relaxed">引流链接被风控检测，使用后链接存活时间从 2 小时延长至 30 天+，引流效率提升 5 倍。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 核心功能 -->
+<section id="features" class="py-20 bg-gray-50/50 px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">核心功能</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">围绕核心业务构建，覆盖营销链接全链路</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-6 border border-green-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">多域名智能调度</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">域名池智能分配，链接被拦截秒级切换，降低单域名风险，提升链接存活率。</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-emerald-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">安全自动感知</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">自动识别平台安全拦截来源，智能标记项目状态，及时预警，保障安全运营。</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-blue-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">自主配置短链</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">一键生成简洁短码，支持自定义后缀，秒级响应，轻松管理海量营销链接。</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-cyan-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">访问日志追踪</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">实时记录每次点击的 IP、设备、来源、时间，数据一目了然，精准优化投放策略。</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-purple-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">全场景环境适配</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">全场景环境适配与安全自动感知，智能模拟自然访问特征，降低风控检测风险。</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-brand-100 hover:shadow-lg transition-all">
+                <div class="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <p class="font-semibold text-gray-800 text-sm">落地页系统</p>
+                <p class="text-gray-500 text-xs leading-relaxed mt-1">可自定义落地页，支持文章风格、H5页面，自助管理，打造安全可信的访问体验。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 工作流程 -->
+<section id="flow" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">开通流程</h2>
+            <p class="text-gray-500">自主配置，即刻开启营销链接防护</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="text-center relative">
+                <div class="w-14 h-14 bg-brand-500 text-white rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-brand-500/25">1</div>
+                <h4 class="font-bold text-gray-900 mb-2">创建项目</h4>
+                <p class="text-gray-500 text-sm">设置短码、目标地址，绑定域名池</p>
+                <div class="hidden md:block absolute top-7 right-0 text-gray-300 text-2xl">→</div>
+            </div>
+            <div class="text-center relative">
+                <div class="w-14 h-14 bg-brand-500 text-white rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-brand-500/25">2</div>
+                <h4 class="font-bold text-gray-900 mb-2">配置防护</h4>
+                <p class="text-gray-500 text-sm">智能调度 + 环境适配，双层保护</p>
+                <div class="hidden md:block absolute top-7 right-0 text-gray-300 text-2xl">→</div>
+            </div>
+            <div class="text-center relative">
+                <div class="w-14 h-14 bg-brand-500 text-white rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-brand-500/25">3</div>
+                <h4 class="font-bold text-gray-900 mb-2">设置业务</h4>
+                <p class="text-gray-500 text-sm">落地页/原码，一键应用</p>
+                <div class="hidden md:block absolute top-7 right-0 text-gray-300 text-2xl">→</div>
+            </div>
+            <div class="text-center">
+                <div class="w-14 h-14 bg-brand-500 text-white rounded-2xl flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-brand-500/25">4</div>
+                <h4 class="font-bold text-gray-900 mb-2">投放分析</h4>
+                <p class="text-gray-500 text-sm">实时查看访问数据，持续优化转化</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 适用场景 -->
+<section id="scenarios" class="py-20 bg-gray-50/50 px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">适用场景</h2>
+            <p class="text-gray-500 max-w-xl mx-auto">无论你是电商带货、广告投流还是私域运营，核心业务为你保驾护航</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 hover:shadow-md transition-all group">
+                <div class="w-12 h-12 bg-green-100 rounded-md flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-colors">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">电商带货</h4>
+                <p class="text-gray-500 text-sm">电商链接伪装，模拟平台参数提升转化，防封保链接</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 hover:shadow-md transition-all group">
+                <div class="w-12 h-12 bg-blue-100 rounded-md flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">广告投放</h4>
+                <p class="text-gray-500 text-sm">多渠道归因分析，精准追踪每个渠道的点击与转化效果</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 hover:shadow-md transition-all group">
+                <div class="w-12 h-12 bg-purple-100 rounded-md flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">私域运营</h4>
+                <p class="text-gray-500 text-sm">落地页 + 智能调度 + 多码分流，保障流量稳定触达</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 hover:shadow-md transition-all group">
+                <div class="w-12 h-12 bg-brand-100 rounded-md flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-100 transition-colors">
+                    <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">社交媒体</h4>
+                <p class="text-gray-500 text-sm">多平台分发，统一管理链接，防封防红防拦截</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 支持平台 -->
+<section class="py-20 bg-gradient-to-br from-brand-50/50 to-white px-4">
+    <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">支持平台</h2>
+        <p class="text-gray-500 mb-12">覆盖全球主流社交媒体，一键生成多平台营销链接</p>
+        <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-6">
+            <!-- Facebook -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Facebook</span>
+            </div>
+            <!-- Instagram -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="url(#ig-gradient)"><defs><linearGradient id="ig-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#FEDA75"/><stop offset="25%" style="stop-color:#FA7E1E"/><stop offset="50%" style="stop-color:#D62976"/><stop offset="75%" style="stop-color:#962FBF"/><stop offset="100%" style="stop-color:#4F5BD5"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Instagram</span>
+            </div>
+            <!-- Twitter/X -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">X</span>
+            </div>
+            <!-- TikTok -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#000"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.42v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">TikTok</span>
+            </div>
+            <!-- YouTube -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">YouTube</span>
+            </div>
+            <!-- LinkedIn -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">LinkedIn</span>
+            </div>
+            <!-- Pinterest -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#E60023"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.464-6.233 7.464-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Pinterest</span>
+            </div>
+            <!-- WhatsApp -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">WhatsApp</span>
+            </div>
+            <!-- Telegram -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#0088cc"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Telegram</span>
+            </div>
+            <!-- Threads -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#000"><path d="M12.186 24h-.007c-3.58-.224-6.334-1.208-8.184-2.924C2.17 19.394 1.24 16.846 1.062 13.44l.003-.007c.178-3.405 1.108-5.953 2.938-7.636 1.85-1.716 4.604-2.7 8.184-2.924h.007c3.58.224 6.334 1.208 8.184 2.924 1.83 1.683 2.76 4.231 2.938 7.636l-.003.007c-.178 3.405-1.108 5.953-2.938 7.636-1.85 1.716-4.604 2.7-8.184 2.924Zm-.194-2.43c2.76-.21 4.874-1.02 6.284-2.406 1.41-1.386 2.184-3.434 2.306-6.09-.122-2.656-.896-4.704-2.306-6.09-1.41-1.386-3.524-2.196-6.284-2.406-2.76.21-4.874 1.02-6.284 2.406-1.41 1.386-2.184 3.434-2.306 6.09.122 2.656.896 4.704 2.306 6.09 1.41 1.386 3.524 2.196 6.284 2.406Zm5.108-9.278c-.434-.356-.968-.624-1.578-.792-.61-.168-1.268-.252-1.956-.252-.688 0-1.346.084-1.956.252-.61.168-1.144.436-1.578.792-.434.356-.764.792-.984 1.308-.22.516-.33 1.08-.33 1.692 0 .612.11 1.176.33 1.692.22.516.55.952.984 1.308.434.356.968.624 1.578.792.61.168 1.268.252 1.956.252.688 0 1.346-.084 1.956-.252.61-.168 1.144-.436 1.578-.792.434-.356.764-.792.984-1.308.22-.516.33-1.08.33-1.692 0-.612-.11-1.176-.33-1.692-.22-.516-.55-.952-.984-1.308Zm-1.284 3.684c-.288.288-.672.432-1.152.432-.48 0-.864-.144-1.152-.432-.288-.288-.432-.672-.432-1.152 0-.48.144-.864.432-1.152.288-.288.672-.432 1.152-.432.48 0 .864.144 1.152.432.288.288.432.672.432 1.152 0 .48-.144.864-.432 1.152Z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Threads</span>
+            </div>
+            <!-- Twitch -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#9146FF"><path d="M4.265 0 2 5.509v15.655h5.308V24h2.654l2.654-2.836h4.42L21.735 16.3V0Zm14.814 14.773-3.539 3.539h-5.308l-2.654 2.836v-2.836H3.183V2.654h15.896Zm-2.654-7.077v5.308h-1.77V7.696Zm-5.308 0v5.308H9.347V7.696Z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Twitch</span>
+            </div>
+            <!-- Vimeo -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#1AB7EA"><path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.903 9.609-3.268 4.247-6.026 6.37-8.27 6.37-1.409 0-2.578-1.294-3.553-3.881L5.325 11.4C4.603 8.816 3.834 7.522 3.018 7.522c-.179 0-.806.378-1.881 1.132L0 7.197c1.175-1.039 2.318-2.074 3.431-3.109C4.94 2.74 5.966 2.04 6.506 1.801c.983-.435 1.867-.59 2.654-.463 1.389.227 2.113 1.196 2.173 2.899.04 1.097.153 2.176.341 3.237.297 1.694.634 2.903 1.013 3.626.378.723.747 1.084 1.106 1.084.45 0 .898-.324 1.343-.973.445-.649.692-1.192.741-1.628.049-.435.025-.99-.072-1.663-.098-.673-.147-1.224-.147-1.653 0-.99.27-1.827.81-2.51.54-.683 1.238-1.025 2.094-1.025.675 0 1.274.193 1.796.579.522.386.835.896.939 1.53.104.634.156 1.294.156 1.978 0 .684-.052 1.344-.156 1.978-.104.634-.417 1.144-.939 1.53-.522.386-1.121.579-1.796.579-.675 0-1.274-.193-1.796-.579-.522-.386-.835-.896-.939-1.53-.104-.634-.156-1.294-.156-1.978 0-.684.052-1.344.156-1.978.104-.634.417-1.144.939-1.53.522-.386 1.121-.579 1.796-.579.675 0 1.274.193 1.796.579.522.386.835.896.939 1.53.104.634.156 1.294.156 1.978Z"/></svg>
+                </div>
+                <span class="text-xs text-gray-500">Vimeo</span>
+            </div>
+            <!-- 微博 Weibo -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#E6162D" viewBox="0 0 16 16"> <path d="M10.878 1.093a4.23 4.23 0 0 1 4.031 1.305 4.225 4.225 0 0 1 .886 4.14v.001a.612.612 0 0 1-1.166-.377 3.01 3.01 0 0 0-3.495-3.873.611.611 0 1 1-.256-1.196Z"/> <path fill-rule="evenodd" d="M3.753 9.465c.548-1.11 1.972-1.74 3.233-1.411 1.304.338 1.971 1.568 1.437 2.764-.541 1.221-2.095 1.875-3.416 1.449-1.271-.411-1.812-1.67-1.254-2.802Zm2.658.567c.16.066.365-.009.458-.168.088-.16.03-.34-.129-.397-.156-.062-.353.013-.446.168-.09.154-.041.333.117.397Zm-1.607 1.314c.413.188.963.009 1.219-.4.252-.413.12-.883-.296-1.062-.41-.172-.94.005-1.194.402-.256.4-.135.874.271 1.06Z"/> <path fill-rule="evenodd" d="m12.014 7.238.005.001c.919.285 1.941.974 1.939 2.188 0 2.007-2.895 4.535-7.246 4.535C3.393 13.962 0 12.352 0 9.708c0-1.385.876-2.985 2.384-4.493C4.4 3.199 6.751 2.28 7.634 3.165c.39.392.427 1.065.177 1.87-.132.405.38.182.38.182 1.63-.682 3.051-.722 3.57.02.278.397.252.951-.004 1.594-.116.293.035.34.257.407Zm-10.4 3.101c.172 1.738 2.46 2.936 5.109 2.674 2.647-.26 4.656-1.883 4.482-3.623-.17-1.738-2.458-2.937-5.107-2.674-2.647.263-4.656 1.883-4.484 3.623Z"/> <path d="M13.295 3.855a2.056 2.056 0 0 0-1.962-.634.526.526 0 1 0 .219 1.031 1.008 1.008 0 0 1 1.17 1.296.528.528 0 0 0 1.005.325 2.062 2.062 0 0 0-.432-2.018Z"/> </svg>
+                </div>
+                <span class="text-xs text-gray-500">微博</span>
+            </div>
+            <!-- 抖音 Douyin -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.31-2.84 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.42v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#000"/>
+                        <path d="M15.82 2.43v4.26a4.83 4.83 0 0 0 3.77 4.25v-4.25a4.85 4.85 0 0 1-1-.1 4.83 4.83 0 0 1-2.77-4.16z" fill="#25F4EE"/>
+                        <path d="M12.37 15.67V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.31-2.84 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.42v-.01a2.89 2.89 0 0 1-3.49 0z" fill="#FE2C55"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">抖音</span>
+            </div>
+            <!-- 快手 Kuaishou -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#FF4906">
+                        <path d="M18.315 12.264c2.33 0 4.218 1.88 4.218 4.2V19.8c0 2.32-1.888 4.2-4.218 4.2h-6.202a4.218 4.218 0 01-4.023-2.938l-3.676 1.833a2.04 2.04 0 01-2.731-.903 2.015 2.015 0 01-.216-.907v-5.94a2.03 2.03 0 012.035-2.024 2.044 2.044 0 01.919.218l3.673 1.85a4.218 4.218 0 014.02-2.925zm-.062 2.162h-6.078c-1.153 0-2.09.921-2.108 2.065v3.247c0 1.148.925 2.081 2.073 2.1h6.113c1.153 0 2.09-.922 2.109-2.065v-3.247a2.104 2.104 0 00-2.074-2.1zM4.18 15.72a.554.554 0 00-.555.542v3.734a.556.556 0 00.798.496l.01-.004 3.463-1.756V17.51l-3.467-1.73a.557.557 0 00-.249-.06zM9.28 0a5.667 5.667 0 014.98 2.965 4.921 4.921 0 013.36-1.317c2.714 0 4.913 2.177 4.913 4.863 0 2.686-2.2 4.863-4.912 4.863a4.921 4.921 0 01-3.996-2.034 5.651 5.651 0 01-4.345 2.034c-3.131 0-5.67-2.546-5.67-5.687C3.61 2.546 6.149 0 9.28 0Zm8.34 3.926c-1.441 0-2.61 1.157-2.61 2.585s1.169 2.585 2.61 2.585c1.443 0 2.612-1.157 2.612-2.585s-1.169-2.585-2.611-2.585zM9.28 2.287a3.395 3.395 0 00-3.39 3.4c0 1.877 1.518 3.4 3.39 3.4a3.395 3.395 0 003.39-3.4c0-1.878-1.518-3.4-3.39-3.4z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">快手</span>
+            </div>
+            <!-- 小红书 Xiaohongshu -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="2" width="18" height="20" rx="2" fill="#FF2442" stroke="#FF2442" stroke-width="1.5"/>
+                        <text x="12" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="white" font-family="sans-serif">红</text>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">小红书</span>
+            </div>
+            <!-- QQ -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg t="1785476770648" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11990" width="32" height="32"><path d="M511.09761 957.257c-80.159 0-153.737-25.019-201.11-62.386-24.057 6.702-54.831 17.489-74.252 30.864-16.617 11.439-14.546 23.106-11.55 27.816 13.15 20.689 225.583 13.211 286.912 6.767v-3.061z" fill="#FAAD08" p-id="11991"></path><path d="M496.65061 957.257c80.157 0 153.737-25.019 201.11-62.386 24.057 6.702 54.83 17.489 74.253 30.864 16.616 11.439 14.543 23.106 11.55 27.816-13.15 20.689-225.584 13.211-286.914 6.767v-3.061z" fill="#FAAD08" p-id="11992"></path><path d="M497.12861 474.524c131.934-0.876 237.669-25.783 273.497-35.34 8.541-2.28 13.11-6.364 13.11-6.364 0.03-1.172 0.542-20.952 0.542-31.155C784.27761 229.833 701.12561 57.173 496.64061 57.162 292.15661 57.173 209.00061 229.832 209.00061 401.665c0 10.203 0.516 29.983 0.547 31.155 0 0 3.717 3.821 10.529 5.67 33.078 8.98 140.803 35.139 276.08 36.034h0.972z" fill="#000000" p-id="11993"></path><path d="M860.28261 619.782c-8.12-26.086-19.204-56.506-30.427-85.72 0 0-6.456-0.795-9.718 0.148-100.71 29.205-222.773 47.818-315.792 46.695h-0.962C410.88561 582.017 289.65061 563.617 189.27961 534.698 185.44461 533.595 177.87261 534.063 177.87261 534.063 166.64961 563.276 155.56661 593.696 147.44761 619.782 108.72961 744.168 121.27261 795.644 130.82461 796.798c20.496 2.474 79.78-93.637 79.78-93.637 0 97.66 88.324 247.617 290.576 248.996a718.01 718.01 0 0 1 5.367 0C708.80161 950.778 797.12261 800.822 797.12261 703.162c0 0 59.284 96.111 79.783 93.637 9.55-1.154 22.093-52.63-16.623-177.017" fill="#000000" p-id="11994"></path><path d="M434.38261 316.917c-27.9 1.24-51.745-30.106-53.24-69.956-1.518-39.877 19.858-73.207 47.764-74.454 27.875-1.224 51.703 30.109 53.218 69.974 1.527 39.877-19.853 73.2-47.742 74.436m206.67-69.956c-1.494 39.85-25.34 71.194-53.24 69.956-27.888-1.238-49.269-34.559-47.742-74.435 1.513-39.868 25.341-71.201 53.216-69.974 27.909 1.247 49.285 34.576 47.767 74.453" fill="#FFFFFF" p-id="11995"></path><path d="M683.94261 368.627c-7.323-17.609-81.062-37.227-172.353-37.227h-0.98c-91.29 0-165.031 19.618-172.352 37.227a6.244 6.244 0 0 0-0.535 2.505c0 1.269 0.393 2.414 1.006 3.386 6.168 9.765 88.054 58.018 171.882 58.018h0.98c83.827 0 165.71-48.25 171.881-58.016a6.352 6.352 0 0 0 1.002-3.395c0-0.897-0.2-1.736-0.531-2.498" fill="#FAAD08" p-id="11996"></path><path d="M467.63161 256.377c1.26 15.886-7.377 30-19.266 31.542-11.907 1.544-22.569-10.083-23.836-25.978-1.243-15.895 7.381-30.008 19.25-31.538 11.927-1.549 22.607 10.088 23.852 25.974m73.097 7.935c2.533-4.118 19.827-25.77 55.62-17.886 9.401 2.07 13.75 5.116 14.668 6.316 1.355 1.77 1.726 4.29 0.352 7.684-2.722 6.725-8.338 6.542-11.454 5.226-2.01-0.85-26.94-15.889-49.905 6.553-1.579 1.545-4.405 2.074-7.085 0.242-2.678-1.834-3.786-5.553-2.196-8.135" fill="#000000" p-id="11997"></path><path d="M504.33261 584.495h-0.967c-63.568 0.752-140.646-7.504-215.286-21.92-6.391 36.262-10.25 81.838-6.936 136.196 8.37 137.384 91.62 223.736 220.118 224.996H506.48461c128.498-1.26 211.748-87.612 220.12-224.996 3.314-54.362-0.547-99.938-6.94-136.203-74.654 14.423-151.745 22.684-215.332 21.927" fill="#FFFFFF" p-id="11998"></path><path d="M323.27461 577.016v137.468s64.957 12.705 130.031 3.91V591.59c-41.225-2.262-85.688-7.304-130.031-14.574" fill="#EB1C26" p-id="11999"></path><path d="M788.09761 432.536s-121.98 40.387-283.743 41.539h-0.962c-161.497-1.147-283.328-41.401-283.744-41.539l-40.854 106.952c102.186 32.31 228.837 53.135 324.598 51.926l0.96-0.002c95.768 1.216 222.4-19.61 324.6-51.924l-40.855-106.952z" fill="#EB1C26" p-id="12000"></path></svg>
+                </div>
+                <span class="text-xs text-gray-500">QQ</span>
+            </div>
+            <!-- 微信 WeChat -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#07C160">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.52c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.934-6.443 1.757-1.453 4.322-2.114 6.889-1.678C17.34 5.188 13.436 2.188 8.691 2.188zm-2.6 4.408c.56 0 1.015.46 1.015 1.028 0 .566-.455 1.027-1.015 1.027-.56 0-1.016-.46-1.016-1.027 0-.567.456-1.028 1.016-1.028zm5.22 0c.56 0 1.015.46 1.015 1.028 0 .566-.455 1.027-1.015 1.027-.56 0-1.016-.46-1.016-1.027 0-.567.456-1.028 1.016-1.028zm4.584 3.13c-2.767 0-5.19 1.24-6.477 3.087-1.27 1.827-1.27 4.173 0 6 1.287 1.848 3.71 3.088 6.477 3.088.79 0 1.56-.11 2.287-.316a.636.636 0 0 1 .527.072l1.4.82a.236.236 0 0 0 .123.04c.118 0 .213-.097.213-.216 0-.053-.02-.105-.035-.156l-.287-1.087a.434.434 0 0 1 .157-.49C22.946 19.39 24 17.674 24 15.708c0-3.314-3.226-6-7.005-6zm-2.37 3.33c.412 0 .746.338.746.755a.75.75 0 0 1-.746.754.75.75 0 0 1-.746-.754c0-.417.334-.755.746-.755zm4.74 0c.412 0 .746.338.746.755a.75.75 0 0 1-.746.754.75.75 0 0 1-.746-.754c0-.417.334-.755.746-.755z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">微信</span>
+            </div>
+            <!-- Snapchat -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#FFFC00" viewBox="0 0 16 16">
+                        <path d="M15.943 11.526c-.111-.303-.323-.465-.564-.599a1.416 1.416 0 0 0-.123-.064l-.219-.111c-.752-.399-1.339-.902-1.746-1.498a3.387 3.387 0 0 1-.3-.531c-.034-.1-.032-.156-.008-.207a.338.338 0 0 1 .097-.1c.129-.086.262-.173.352-.231.162-.104.289-.187.371-.245.309-.216.525-.446.66-.702a1.397 1.397 0 0 0 .069-1.16c-.205-.538-.713-.872-1.329-.872a1.829 1.829 0 0 0-.487.065c.006-.368-.002-.757-.035-1.139-.116-1.344-.587-2.048-1.077-2.61a4.294 4.294 0 0 0-1.095-.881C9.764.216 8.92 0 7.999 0c-.92 0-1.76.216-2.505.641-.412.232-.782.53-1.097.883-.49.562-.96 1.267-1.077 2.61-.033.382-.04.772-.036 1.138a1.83 1.83 0 0 0-.487-.065c-.615 0-1.124.335-1.328.873a1.398 1.398 0 0 0 .067 1.161c.136.256.352.486.66.701.082.058.21.14.371.246l.339.221a.38.38 0 0 1 .109.11c.026.053.027.11-.012.217a3.363 3.363 0 0 1-.295.52c-.398.583-.968 1.077-1.696 1.472-.385.204-.786.34-.955.8-.128.348-.044.743.28 1.075.119.125.257.23.409.31a4.43 4.43 0 0 0 1 .4.66.66 0 0 1 .202.09c.118.104.102.26.259.488.079.118.18.22.296.3.33.229.701.243 1.095.258.355.014.758.03 1.217.18.19.064.389.186.618.328.55.338 1.305.802 2.566.802 1.262 0 2.02-.466 2.576-.806.227-.14.424-.26.609-.321.46-.152.863-.168 1.218-.181.393-.015.764-.03 1.095-.258a1.14 1.14 0 0 0 .336-.368c.114-.192.11-.327.217-.42a.625.625 0 0 1 .19-.087 4.446 4.446 0 0 0 1.014-.404c.16-.087.306-.2.429-.336l.004-.005c.304-.325.38-.709.256-1.047Zm-1.121.602c-.684.378-1.139.337-1.493.565-.3.193-.122.61-.34.76-.269.186-1.061-.012-2.085.326-.845.279-1.384 1.082-2.903 1.082-1.519 0-2.045-.801-2.904-1.084-1.022-.338-1.816-.14-2.084-.325-.218-.15-.041-.568-.341-.761-.354-.228-.809-.187-1.492-.563-.436-.24-.189-.39-.044-.46 2.478-1.199 2.873-3.05 2.89-3.188.022-.166.045-.297-.138-.466-.177-.164-.962-.65-1.18-.802-.36-.252-.52-.503-.402-.812.082-.214.281-.295.49-.295a.93.93 0 0 1 .197.022c.396.086.78.285 1.002.338.027.007.054.01.082.011.118 0 .16-.06.152-.195-.026-.433-.087-1.277-.019-2.066.094-1.084.444-1.622.859-2.097.2-.229 1.137-1.22 2.93-1.22 1.792 0 2.732.987 2.931 1.215.416.475.766 1.013.859 2.098.068.788.009 1.632-.019 2.065-.01.142.034.195.152.195a.35.35 0 0 0 .082-.01c.222-.054.607-.253 1.002-.338a.912.912 0 0 1 .197-.023c.21 0 .409.082.49.295.117.309-.04.56-.401.812-.218.152-1.003.638-1.18.802-.184.169-.16.3-.139.466.018.14.413 1.991 2.89 3.189.147.073.394.222-.041.464Z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Snapchat</span>
+            </div>
+            <!-- Discord -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#5865F2">
+                        <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1568 2.419zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1568 2.419Z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Discord</span>
+            </div>
+            <!-- Messenger -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#0084FF">
+                        <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.301 2.246.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.975 18.627 0 12 0zm1.191 14.963l-3.339-3.577-6.487 3.577 7.184-7.655 3.427 3.577 6.4-3.577-7.185 7.655z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Messenger</span>
+            </div>
+            <!-- Reddit -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#FF4500">
+                        <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm5.5 0c-.687 0-1.249.561-1.249 1.25 0 .687.562 1.249 1.25 1.249.687 0 1.249-.562 1.249-1.25 0-.688-.562-1.249-1.25-1.249zm-5.422 3.743c-.176 0-.322.146-.322.322 0 .175.146.321.322.321h5.344c.175 0 .322-.146.322-.321 0-.176-.147-.322-.322-.322H9.328z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Reddit</span>
+            </div>
+            <!-- Line -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#06C755">
+                        <path d="M19.364 10.864c-.044-.025-.09-.05-.136-.074-.198-.112-.404-.21-.616-.292-.058-.023-.116-.043-.176-.063-.224-.074-.454-.13-.69-.168-.066-.01-.132-.02-.2-.026-.256-.028-.516-.042-.78-.042H8.636c-.264 0-.524.014-.78.042-.068.006-.134.016-.2.026-.236.038-.466.094-.69.168-.06.02-.118.04-.176.063-.212.082-.418.18-.616.292-.046.024-.092.049-.136.074C4.522 11.86 3.5 13.43 3.5 15.182c0 2.55 2.716 4.618 6.068 4.618h4.864c3.352 0 6.068-2.068 6.068-4.618 0-1.752-1.022-3.322-2.536-4.318zM8.5 13.5c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1zm4 0c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1zm4 0c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1z"/>
+                        <path d="M20.456 3.5H3.544C1.587 3.5 0 5.087 0 7.044v9.912C0 18.913 1.587 20.5 3.544 20.5h16.912c1.957 0 3.544-1.587 3.544-3.544V7.044C24 5.087 22.413 3.5 20.456 3.5zM12 17.5c-3.314 0-6-2.239-6-5s2.686-5 6-5 6 2.239 6 5-2.686 5-6 5z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Line</span>
+            </div>
+            <!-- B站 Bilibili -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#00A1D6">
+                        <path d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">B站</span>
+            </div>
+            <!-- 知乎 Zhihu -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#0066FF">
+                        <path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">知乎</span>
+            </div>
+            <!-- 豆瓣 Douban -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#007722">
+                        <path d="M5.5 2h13C20.43 2 22 3.57 22 5.5v13c0 1.93-1.57 3.5-3.5 3.5h-13C3.57 22 2 20.43 2 18.5v-13C2 3.57 3.57 2 5.5 2zm.5 3v14h12V5H6zm2 2h2v10H8V7zm4 0h2v10h-2V7zm4 0h2v10h-2V7z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">豆瓣</span>
+            </div>
+            <!-- 贴吧 Tieba -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#3373F5">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">贴吧</span>
+            </div>
+            <!-- Soul -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#7B68EE">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9c.83 0 1.5-.67 1.5-1.5S7.83 8 7 8s-1.5.67-1.5 1.5S6.17 11 7 11zm3.5 3c.83 0 1.5-.67 1.5-1.5S11.33 11 10.5 11s-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm5 0c.83 0 1.5-.67 1.5-1.5S16.33 11 15.5 11s-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-5 3c.83 0 1.5-.67 1.5-1.5S11.33 14 10.5 14s-1.5.67-1.5 1.5.67 1.5 1.5 1.5z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Soul</span>
+            </div>
+            <!-- VK -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#0077FF">
+                        <path d="M15.073 2H8.937C3.333 2 2 3.333 2 8.927v6.136C2 20.666 3.323 22 8.927 22h6.136C20.666 22 22 20.677 22 15.073V8.937C22 3.333 20.677 2 15.073 2Zm3.073 14.27h-1.459c-.552 0-.718-.447-1.708-1.437-.864-.833-1.229-.937-1.448-.937-.302 0-.385.083-.385.5v1.312c0 .355-.115.563-1.042.563a5.692 5.692 0 01-4.448-2.667 11.626 11.626 0 01-2.302-4.833c0-.219.083-.417.5-.417h1.458c.375 0 .51.167.657.552.708 2.084 1.916 3.896 2.406 3.896.188 0 .27-.083.27-.552v-2.146c-.062-.979-.582-1.062-.582-1.416a.36.36 0 01.374-.334h2.292c.313 0 .417.156.417.531v2.896c0 .313.135.417.229.417.188 0 .333-.104.677-.448a11.999 11.999 0 001.792-2.98.628.628 0 01.635-.416h1.459c.437 0 .53.219.437.531a18.205 18.205 0 01-1.958 3.365c-.157.24-.22.365 0 .646.145.219.656.646 1 1.052a6.486 6.486 0 011.229 1.708c.125.406-.084.615-.5.615Z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">VK</span>
+            </div>
+            <!-- Tumblr -->
+            <div class="flex flex-col items-center gap-2 group">
+                <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center group-hover:shadow-md group-hover:scale-110 transition-all">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#36465D">
+                        <path d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.051 9.941 0 9.999 0h3.517v6.114h4.801v3.633h-4.82v7.47c.016 1.001.375 2.371 2.207 2.371h.09c.631-.02 1.486-.205 1.936-.419l1.156 3.425c-.436.636-2.4 1.374-4.156 1.404h-.178l.011.002z"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-gray-500">Tumblr</span>
+            </div>
+            </div>
+        </div>
+</section>
+<!-- CTA -->
+<section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto bg-gradient-to-br from-brand-500 to-brand-700 rounded-3xl p-12 text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">准备好开始了吗？</h2>
+        <p class="text-white/80 text-lg mb-8">注册账号，即刻体验营销链接智能防护</p>
+        <a href="javascript:void(0)" onclick="openRegister()" class="inline-block px-10 py-4 bg-white text-brand-600 rounded-md text-lg font-bold hover:bg-gray-50 transition-colors shadow-lg">
+            免费注册
+        </a>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="border-t border-gray-100 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+        <div class="flex items-center gap-2">
+            <span class="w-6 h-6 bg-brand-500 rounded flex items-center justify-center text-white text-xs font-bold">Hi</span>
+            火码 — 营销链接智能防护平台
+        </div>
+        <p>&copy; 2026 火码 版权所有</p>
+    </div>
+</footer>
+
+<div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 overflow-y-auto" style="display:none;">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-8 relative animate-fadeInUp my-auto max-h-[99vh] overflow-y-auto">
+        <button onclick="closeRegister()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+        <div class="flex p-1 mb-6">
+            <button type="button" id="authTabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-md text-base font-semibold transition-all text-brand-600">注册帐号</button>
+            <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-md text-base font-semibold transition-all text-gray-500 hover:text-gray-700" style="display:none;">登录</button>
+        </div>
+        <form id="loginForm" onsubmit="submitLogin(event)" novalidate class="space-y-4" style="display:none;">
+            <div class="relative">
+                <input type="text" name="username" id="loginUsernameInput" autocomplete="username" required placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">帐号</label>
+            </div>
+            <div class="relative">
+                <input type="password" name="password" id="loginPasswordInput" autocomplete="current-password" required placeholder=" " class="w-full px-4 pt-5 pb-2 pr-10 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">密码</label>
+                <button type="button" onclick="var p=this.parentElement.querySelector('input');var on=p.type!=='password';p.type=on?'password':'text';this.children[0].classList.toggle('hidden',on);this.children[1].classList.toggle('hidden',!on)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="m14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+            </div>
+            <div id="loginMsg" class="text-sm text-center hidden"></div>
+            <div id="loginSupport" class="text-sm text-center hidden">
+                登录遇到问题？
+                <button type="button" onclick="openSupport()" class="text-brand-500 font-medium hover:underline">联系客服</button>
+            </div>
+            <button type="submit" id="loginBtn" class="w-full py-3 bg-brand-500 text-white rounded-md font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25">
+                登录
+            </button>
+            <label class="flex items-start gap-2 cursor-pointer text-xs text-gray-500 leading-relaxed mt-2 pt-3">
+                <input type="checkbox" id="loginAgreeTerms" checked class="mt-0.5 w-4 h-4 text-brand-500 focus:ring-brand-500 rounded">
+                <span>阅读并同意以下《用户须知》</span>
+            </label>
+            <div class="text-xs text-gray-500 leading-relaxed space-y-1.5 mt-1">
+                <p>1. 本系统需用户自行解析并绑定域名，建议使用备案域名；</p>
+                <p>2. 受平台策略、内容等多重因素影响，不承诺链接永久可用；</p>
+                <p>3. 严禁利用本系统从事违法违规活动，否则账号将永久封禁；</p>
+            </div>
+        </form>
+        <form id="registerForm" onsubmit="submitRegister(event)" novalidate class="space-y-4">
+            <input type="hidden" name="parent_id" value="2">
+            <div style="position:absolute;left:-9999px;" aria-hidden="true">
+                <input type="text" name="website" autocomplete="off" tabindex="-1" placeholder="website">
+            </div>
+            <div class="relative">
+                <input type="text" name="username" id="usernameInput" required placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">设置帐号</label>
+            </div>
+            <div class="relative">
+                <input type="text" name="password" id="passwordInput" required minlength="6" placeholder=" " class="w-full px-4 pt-5 pb-2 pr-10 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">设置密码</label>
+                <button type="button" onclick="var p=this.parentElement.querySelector('input');var on=p.type!=='password';p.type=on?'password':'text';this.children[0].classList.toggle('hidden',on);this.children[1].classList.toggle('hidden',!on)" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="m14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+            </div>
+            <div class="relative" id="usageField" style="display:none;">
+                <textarea name="usage" id="usageInput" required rows="2" maxlength="1000" placeholder=" " oninput="var c=document.getElementById('usageCount');c.textContent=this.value.length+'/1000';c.classList.toggle('hidden',this.value.length===0)" class="w-full px-4 pt-5 pb-6 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer resize-none">无</textarea>
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:-translate-y-0 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1 whitespace-nowrap">描述需求</label>
+                <span id="usageCount" class="absolute right-2 bottom-2 text-xs text-gray-400 hidden">0/1000</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="contact_type" value="qq" checked onchange="switchContact('qq')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>QQ</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="contact_type" value="wechat" onchange="switchContact('wechat')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>微信</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="contact_type" value="telegram" onchange="switchContact('telegram')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>TG</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer" style="display:none;">
+                    <input type="radio" name="contact_type" value="email" onchange="switchContact('email')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>邮箱</span>
+                </label>
+            </div>
+            <div id="qqField" class="relative">
+                <input type="text" name="qq" id="qqInput" placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">QQ</label>
+            </div>
+            <div id="wechatField" class="relative hidden">
+                <input type="text" name="wechat" id="wechatInput" placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">微信</label>
+            </div>
+            <div id="telegramField" class="relative hidden">
+                <input type="text" name="telegram" id="telegramInput" placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">Telegram</label>
+            </div>
+            <div id="emailField" class="relative hidden">
+                <input type="email" name="email" id="emailInput" placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">E-mail</label>
+            </div>
+            <input type="hidden" name="js_token" id="jsToken" value="">
+            <input type="hidden" name="captcha_token" id="captchaToken" value="">
+            <div class="relative flex gap-2">
+                <div class="flex-1 relative">
+                    <input type="text" name="captcha" id="captcha" required placeholder=" " onfocus="showCaptcha()" class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                    <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">验证码</label>
+                </div>
+                <div id="captchaBox" class="hidden flex items-center justify-center bg-gray-50 border border-gray-200 rounded-md cursor-pointer select-none hover:bg-gray-100 transition-colors overflow-hidden" onclick="refreshCaptcha()" title="点击刷新验证码">
+                    <img id="captchaImg" alt="验证码" style="display:block;width:122px;height:auto;">
+                </div>
+            </div>
+            <div id="registerMsg" class="text-sm text-center hidden"></div>
+            <button type="submit" id="registerBtn" class="w-full py-3 bg-brand-500 text-white rounded-md font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25">
+                立即注册
+            </button>
+            <label class="flex items-start gap-2 cursor-pointer text-xs text-gray-500 leading-relaxed mt-2 pt-3">
+                <input type="checkbox" id="agreeTerms" checked class="mt-0.5 w-4 h-4 text-brand-500 focus:ring-brand-500 rounded">
+                <span>阅读并同意以下《用户须知》</span>
+            </label>
+            <div id="termsBox" class="text-xs text-gray-500 leading-relaxed space-y-1.5 mt-1">
+                <p>1. 本系统需用户自行解析并绑定域名，建议使用备案域名；</p>
+                <p>2. 受平台策略、内容等多重因素影响，不承诺链接永久可用；</p>
+                <p>3. 严禁利用本系统从事违法违规活动，否则账号将永久封禁；</p>
+            </div>
+        </form>
+        <div id="registerSuccess" class="text-center hidden py-6">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-xl font-bold text-gray-900 mb-2">注册成功</p>
+            <p id="registerSuccessMsg" class="text-gray-500 text-sm leading-relaxed mb-4" style="display:none;"></p>
+            <a href="javascript:void(0)" id="goAdminBtn" class="inline-block w-full py-3 bg-brand-500 text-white rounded-md font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25 text-decoration-none" style="display:none;">进入后台</a>
+            <a href="https://t.me/uph996" class="inline-block w-full py-3 bg-brand-500 text-white rounded-md font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25 text-decoration-none">请加客服Telegram：@uph996</a>
+        </div>
+    </div>
+</div>
+
+<div id="supportModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 overflow-y-auto" style="display:none;">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-8 relative animate-fadeInUp my-auto max-h-[99vh] overflow-y-auto">
+        <button onclick="closeSupport()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+        <h3 class="text-xl font-bold text-gray-900 mb-1 text-center">联系客服</h3>
+        <p class="text-xs text-gray-400 text-center mb-6">请描述您遇到的问题，我们会尽快与您联系</p>
+        <div id="supportMsg" class="text-sm text-center hidden mb-3"></div>
+        <form id="supportForm" onsubmit="submitSupport(event)" novalidate class="space-y-4">
+            <div class="relative">
+                <textarea name="message" id="supportMessage" rows="4" required placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer resize-none"></textarea>
+                <label class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-4 peer-placeholder-shown:-translate-y-0 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">问题描述</label>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="support_contact_type" value="qq" checked onchange="supportSwitchContact('qq')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>QQ</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="support_contact_type" value="wechat" onchange="supportSwitchContact('wechat')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>微信</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="support_contact_type" value="telegram" onchange="supportSwitchContact('telegram')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>TG</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="support_contact_type" value="email" onchange="supportSwitchContact('email')" class="w-4 h-4 text-brand-500 focus:ring-brand-500">
+                    <span>邮箱</span>
+                </label>
+            </div>
+            <div class="relative">
+                <input type="text" name="contact_value" id="supportContactInput" placeholder=" " class="w-full px-4 pt-5 pb-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all peer">
+                <label id="supportContactLabel" class="absolute left-4 top-0 -translate-y-1/2 text-xs text-gray-400 bg-white px-1 transition-all pointer-events-none peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0 peer-placeholder-shown:text-gray-400 peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs peer-focus:text-brand-500 peer-focus:bg-white peer-focus:px-1">QQ</label>
+            </div>
+            <button type="submit" id="supportBtn" class="w-full py-3 bg-brand-500 text-white rounded-md font-semibold hover:bg-brand-600 transition-colors shadow-lg shadow-brand-500/25">
+                提交
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+(function rotateText(){
+    var el = document.getElementById('rotatingText');
+    if(!el) return;
+    var texts = [
+        '让每一次点击都成为<span class="text-brand-600">生意入口</span>',
+        '让每一个链接都<span class="text-brand-600">安全直达</span>用户'
+    ];
+    var idx = 0;
+    setInterval(function(){
+        el.style.opacity = '0';
+        setTimeout(function(){
+            idx = (idx + 1) % texts.length;
+            el.innerHTML = texts[idx];
+            el.style.opacity = '1';
+        }, 400);
+    }, 5000);
+})();
+</script>
+<script charset="UTF-8" id="LA_COLLECT" src="./js-sdk-pro.min.js"></script>
+<script src="./register.js?v=20261218"></script>
+</body>
+</html>
